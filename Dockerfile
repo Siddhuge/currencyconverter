@@ -18,4 +18,7 @@ ENV FLASK_APP=app.py
 ENV FLASK_RUN_HOST=0.0.0.0
 
 # Run app.py when the container launches
+RUN addgroup -S app && adduser -S app -G app
+RUN chown -R app:app /app
+USER app
 CMD ["flask", "run", "--host=0.0.0.0", "--port=5555"]
